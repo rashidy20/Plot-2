@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FROST FORGE</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+<!-- DNA strand canvas -->
+<canvas id="dnaCanvas"></canvas>
+
+<!-- SVG gradient defs (for score rings) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#00ffcc"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-eyebrow">AFCM iGEM · 2026</div>
+  <h1>FROST FORGE</h1>
+  <p class="header-subtitle">Engineering Skin Therapeutics Through Predictive Modeling</p>
+  <span class="header-tag">v1.0 · PROBIOTIC THERAPEUTIC DESIGN</span>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-pill">
+    <button class="nav-btn active" data-target="forge">Frost Forge</button>
+    <button class="nav-btn" data-target="expression">Expression Predictor</button>
+    <button class="nav-btn" data-target="digital">Digital Twin</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     FROST FORGE
+     ============================================================ -->
+<section id="forge" class="page active-page">
+
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-icon">🧬</div>
+      <div class="card-header-text">
+        <h2>Virtual Design Space</h2>
+        <p>Assemble a complete probiotic therapeutic architecture</p>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:22px">Component Selection</div>
+
+    <div class="builder-grid">
+      <div class="input-group">
+        <label>Chassis</label>
+        <select id="chassis">
+          <option value="">Choose Chassis</option>
+          <option value="plantarum">L. plantarum</option>
+          <option value="casei">L. casei</option>
+          <option value="reuteri">L. reuteri</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Adhesion Strategy</label>
+        <select id="adhesion">
+          <option value="">Choose Protein</option>
+          <option value="aap">Aap</option>
+          <option value="sasg">SasG</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Promoter</label>
+        <select id="promoter">
+          <option value="">Choose Promoter</option>
+          <option value="trxb">trxB</option>
+          <option value="oxyr">OxyR</option>
+          <option value="perr">PerR</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Therapeutic Cargo</label>
+        <select id="cargo">
+          <option value="">Choose Cargo</option>
+          <option value="cobera">COBERA</option>
+          <option value="stat6">STAT6 siRNA</option>
+          <option value="rela">RelA siRNA</option>
+          <option value="dual">Dual siRNA</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Safety Circuit</label>
+        <select id="safety">
+          <option value="">Choose Circuit</option>
+          <option value="and">AND Gate</option>
+          <option value="kill">Kill Switch</option>
+          <option value="temp">Temperature Switch</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="deployBtn" class="primary-btn">
+      <span>▶</span> Deploy Design
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div class="section-label" style="margin-top:4px;padding:0 4px">Predicted Outcomes</div>
+  <div class="results-grid">
+
+    <div class="metric-card">
+      <h3>Efficacy Score</h3>
+      <div class="score-ring-wrap" id="efficacyRing">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="ring-bg" cx="50" cy="50" r="45"/>
+          <circle class="ring-fill" id="efficacyRingFill" cx="50" cy="50" r="45"/>
+        </svg>
+        <div class="ring-value"><span id="efficacyScore">0%</span></div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <h3>Safety Score</h3>
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="ring-bg" cx="50" cy="50" r="45"/>
+          <circle class="ring-fill" id="safetyRingFill" cx="50" cy="50" r="45"/>
+        </svg>
+        <div class="ring-value"><span id="safetyScore">0%</span></div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <h3>Lesion Reduction</h3>
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="ring-bg" cx="50" cy="50" r="45"/>
+          <circle class="ring-fill" id="lesionRingFill" cx="50" cy="50" r="45"/>
+        </svg>
+        <div class="ring-value"><span id="lesionScore">0%</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPRESSION PREDICTOR
+     ============================================================ -->
+<section id="expression" class="page">
+
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-icon">📈</div>
+      <div class="card-header-text">
+        <h2>Expression Predictor</h2>
+        <p>Hill-equation model of oxidative stress → gene expression</p>
+      </div>
+    </div>
+
+    <div class="pipeline-arrow">
+      <span class="pipeline-step">H₂O₂ Stress</span>
+      <span class="pipeline-sep">→</span>
+      <span class="pipeline-step">SpX Activation</span>
+      <span class="pipeline-sep">→</span>
+      <span class="pipeline-step">trxB Expression</span>
+      <span class="pipeline-sep">→</span>
+      <span class="pipeline-step">siRNA Output</span>
+    </div>
+
+    <div class="controls-grid" style="margin-top:22px">
+      <div class="input-group">
+        <label>H₂O₂ Concentration</label>
+        <input type="range" id="h2o2Slider" min="0" max="10" step="0.1" value="2">
+        <div class="range-value"><span id="h2o2Value">2.0</span> mM</div>
+      </div>
+
+      <div class="input-group">
+        <label>Activation Threshold</label>
+        <select id="threshold">
+          <option value="1">Low (K = 1)</option>
+          <option value="2" selected>Medium (K = 2)</option>
+          <option value="3">High (K = 3)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Hill Coefficient (n)</label>
+        <select id="hill">
+          <option value="1.3">Low (n = 1.3)</option>
+          <option value="1.7" selected>Medium (n = 1.7)</option>
+          <option value="2">High (n = 2.0)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-grid">
+    <div class="metric-card">
+      <h3>SpX Activation</h3>
+      <span id="spxPercent">0%</span>
+    </div>
+    <div class="metric-card">
+      <h3>trxB Expression</h3>
+      <span id="trxbPercent">0%</span>
+    </div>
+    <div class="metric-card">
+      <h3>siRNA Output</h3>
+      <span id="sirnaState" class="sirna-badge low">LOW</span>
+    </div>
+  </div>
+
+  <div class="glass-card" style="margin-top:20px">
+    <div class="plot-label">Promoter Response Curve — Hill Equation Model</div>
+    <div id="expressionPlot"></div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     DIGITAL TWIN
+     ============================================================ -->
+<section id="digital" class="page">
+
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-icon">🔬</div>
+      <div class="card-header-text">
+        <h2>Therapeutic Digital Twin</h2>
+        <p>Full cascade simulation: oxidative stress → gene silencing → lesion resolution</p>
+      </div>
+    </div>
+
+    <div class="controls-grid" style="margin-top:22px">
+      <div class="input-group">
+        <label>Disease Severity</label>
+        <select id="severity">
+          <option value="moderate">Moderate</option>
+          <option value="severe">Severe</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Lesion Area (cm²)</label>
+        <input type="number" id="lesionArea" value="9" min="1" max="20">
+      </div>
+
+      <div class="input-group">
+        <label>Bacterial Dose (CFU)</label>
+        <input type="number" id="dose" value="115">
+      </div>
+
+      <div class="input-group">
+        <label>Simulation Time</label>
+        <select id="simTime">
+          <option value="48">48 Hours</option>
+          <option value="72" selected>72 Hours</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="runSimulation" class="primary-btn">
+      <span>⚡</span> Run Simulation
+    </button>
+  </div>
+
+  <div class="section-label" style="padding:0 4px">Simulation Results</div>
+  <div class="digital-stats">
+    <div class="metric-card">
+      <h3>Final H₂O₂</h3>
+      <span id="finalH2O2" style="color:var(--warn)">--</span>
+    </div>
+    <div class="metric-card">
+      <h3>SpX Activation</h3>
+      <span id="finalSPX">--</span>
+    </div>
+    <div class="metric-card">
+      <h3>Lesion Area</h3>
+      <span id="finalLesion" style="color:var(--text-muted)">--</span>
+    </div>
+    <div class="metric-card">
+      <h3>Predicted Reduction</h3>
+      <span id="finalReduction" style="color:var(--teal)">--</span>
+    </div>
+  </div>
+
+  <div class="plots-grid">
+    <div class="plot-card">
+      <div class="plot-label">Oxidative Stress Decay</div>
+      <div id="h2o2Plot"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-label">siRNA Production Kinetics</div>
+      <div id="sirnaPlot"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-label">Lesion Area Reduction</div>
+      <div id="lesionPlot"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-label">RelA Activity Suppression</div>
+      <div id="relaPlot"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <h3>FROST</h3>
+  <p>AFCM iGEM Team · Probiotic Therapeutics Platform</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
